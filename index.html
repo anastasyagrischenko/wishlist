@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>WISHLIST</title>
+<meta name="description" content="A personal archive of beautiful things, thoughtful gifts and little pleasures.">
+<style>
+:root{--paper:#f5f0e9;--ink:#29231f;--wine:#6e2438;--blue:#b8cbd1;--brown:#80685b;--muted:#6f655f;--line:#d9cec4;--white:#fffdf9;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--wine);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{opacity:.7}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.wrap{max-width:1180px;margin:auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0}
+.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--wine)}
+
+/* header */
+.site{position:sticky;top:0;z-index:20;background:rgba(245,240,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.logo{font:24px var(--serif);letter-spacing:.12em;text-decoration:none;color:var(--ink)}
+.nav{display:flex;gap:18px;margin-left:auto;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.nav a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;white-space:nowrap}
+.nav a:hover,.nav a.on{border-color:var(--wine);color:var(--wine);opacity:1}
+.btn{display:inline-block;background:var(--wine);color:#fff;border:1px solid var(--wine);padding:11px 20px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:2px}
+.btn:hover{opacity:.88}
+.btn.ghost{background:transparent;color:var(--wine)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);padding:8px 14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.staging{display:none;background:var(--ink);color:#f8f2eb;font-size:13px;text-align:center;padding:9px 16px}
+
+/* hero */
+.hero{border-bottom:1px solid var(--line);background:linear-gradient(130deg,#f5f0e9 55%,#e6e9e5);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:64px}
+.hero h1{font-size:clamp(56px,11vw,128px);letter-spacing:-.055em;margin:18px 0 14px}
+.hero .lead{max-width:560px;font:22px/1.45 var(--serif);color:#51463f;margin:0 0 28px}
+.collage{position:relative;height:400px}
+.collage .c1{position:absolute;right:0;top:0;width:250px;height:330px;background:var(--blue);border-radius:125px 125px 0 0}
+.collage .c2{position:absolute;left:10px;bottom:10px;width:170px;height:210px;background:var(--wine);color:#f5e7e2;padding:18px;display:flex;align-items:flex-end;font:italic 26px/1.1 var(--serif)}
+.collage .c3{position:absolute;right:0;bottom:0;width:130px;height:130px;border:1px solid var(--brown);border-radius:50%;display:grid;place-items:center;font:13px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--brown);background:var(--paper)}
+.collage svg{position:absolute;right:48px;top:26px;width:150px;opacity:.9}
+
+/* catalogue */
+.cat{padding-top:64px;padding-bottom:24px;scroll-margin-top:70px}
+.cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.cat-head h2{font-size:clamp(34px,5vw,54px)}
+.count{color:var(--muted);font-size:13px;letter-spacing:.08em}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+.chip{flex:none;background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 15px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.chip:hover{border-color:var(--wine)}
+.chip.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.filters{display:flex;gap:28px;flex-wrap:wrap;margin:14px 0 30px;align-items:center}
+.fgroup{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.fgroup>span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.chip.sm{padding:6px 12px;font-size:11px}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px;padding-bottom:40px}
+.card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line)}
+.card.res .ph img,.card.res .ph .sk,.card.res .ph .pl{opacity:.5;filter:grayscale(.5)}
+.ph{position:relative;aspect-ratio:4/5;background:#ece4da;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px}
+.pl .b{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.pl .t{font:clamp(26px,3vw,38px)/1.05 var(--serif);letter-spacing:-.02em}
+.sk{position:absolute;inset:0;background:var(--blue);display:grid;place-items:center}
+.sk svg{width:78%;height:92%}
+.badge{position:absolute;left:14px;top:14px;background:var(--ink);color:#fff;font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:5px 10px}
+.badge.mine{background:var(--wine)}
+.body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.brand{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--wine);min-height:1em}
+.body h3{font-size:25px}
+.desc{margin:0;font-size:14px;color:#51463f}
+.det{margin:0;font-size:13px;color:var(--brown);border-left:2px solid var(--blue);padding-left:10px}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+.wtb{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:12px}
+.wtb .l{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block}
+.wtb b{font-weight:700;letter-spacing:.04em}
+.wtb .n{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.act{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.act .btn{width:100%;text-align:center}
+.link-btn{background:none;border:0;padding:0;color:var(--wine);text-decoration:underline;text-underline-offset:3px;font-size:12px;text-align:center}
+.empty{grid-column:1/-1;padding:60px 20px;text-align:center;border:1px dashed var(--line);font:22px var(--serif);color:var(--muted)}
+
+/* how */
+.how{background:var(--ink);color:#f5f0e9;padding:72px 0;margin-top:30px;scroll-margin-top:60px}
+.how h2{font-size:clamp(34px,5vw,54px);margin:10px 0 36px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;list-style:none;padding:0;margin:0}
+.steps li{border-top:1px solid #6b5f58;padding-top:18px}
+.steps .num{font:34px var(--serif);color:var(--blue)}
+.steps h3{font-size:24px;margin:6px 0 8px}
+.steps p{margin:0;color:#d9cec4;font-size:15px}
+.how .fine{margin:34px 0 0;max-width:720px;color:#d9cec4;font-size:14px;border-left:3px solid var(--wine);padding-left:16px}
+
+footer{padding:60px 0 70px;text-align:center}
+footer .logo{display:block;font-size:34px;margin-bottom:10px}
+footer p{margin:0;color:var(--muted);font:italic 18px var(--serif)}
+footer .heart{color:var(--wine);font-size:20px;display:block;margin-top:12px}
+
+/* dialogs */
+dialog{border:1px solid var(--line);background:var(--white);color:var(--ink);padding:0;max-width:460px;width:calc(100% - 32px);border-radius:3px}
+dialog::backdrop{background:rgba(41,35,31,.55)}
+.dlg{padding:28px}
+.dlg h2{font-size:30px;margin-bottom:6px}
+.dlg .sub{margin:0 0 18px;color:var(--muted);font-size:14px}
+.dlg label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:14px 0 5px}
+.dlg input{width:100%;padding:11px 12px;border:1px solid var(--line);background:var(--paper);font:16px var(--sans);color:var(--ink);border-radius:2px}
+.dlg .priv{font-size:13px;color:var(--muted);background:#eee6df;padding:10px 12px;margin:16px 0;border-left:3px solid var(--wine)}
+.dlg .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.err{color:#9b1c1c;font-size:14px;margin:12px 0 0;min-height:1em}
+.linkbox{word-break:break-all;background:var(--paper);border:1px solid var(--line);padding:10px 12px;font:13px ui-monospace,Consolas,monospace;margin:12px 0}
+.hidden{display:none!important}
+
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap{grid-template-columns:1fr}.collage{height:300px;max-width:420px}.collage .c1{width:190px;height:250px;border-radius:95px 95px 0 0}.collage .c2{width:140px;height:170px;font-size:21px}.collage .c3{right:0;width:100px;height:100px;font-size:11px}.collage svg{width:110px;right:36px}.steps{grid-template-columns:1fr}.nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--paper);padding:14px 28px 20px;border-bottom:1px solid var(--line);margin:0;gap:4px}.nav.open{display:flex}.menu-btn{display:block}.site .btn.explore{display:none}}
+@media(max-width:560px){.wrap{padding:0 16px}.grid{gap:22px 12px}.body{padding:14px}.body h3{font-size:20px}.desc{font-size:13px}.hero .wrap{padding-top:44px;padding-bottom:40px}.filters{gap:14px}}
+@media(max-width:400px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top">WISHLIST</a>
+    <nav class="nav" id="nav" aria-label="Categories"></nav>
+    <a class="btn explore" href="#catalog">Explore wishlist</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<div class="staging" id="staging">Staging preview — база Supabase не подключена, бронирование отключено.</div>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="kicker">A personal archive</div>
+      <h1>WISHLIST</h1>
+      <p class="lead">Маленькие радости, красивые вещи и идеи, которые могут порадовать.</p>
+      <a class="btn" href="#catalog">Explore wishlist</a>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div class="c1"></div>
+      <svg viewBox="0 0 200 250" fill="none" stroke="#6e2438" stroke-width="1.2" id="heroSketch"></svg>
+      <div class="c2">little wishes</div>
+      <div class="c3">since<br>2026</div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap cat" id="catalog">
+  <div class="cat-head">
+    <h2>The wishlist</h2>
+    <div class="count" id="count"></div>
+  </div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Category"></div>
+  <div class="filters">
+    <div class="fgroup" id="fAvail"><span>Status</span></div>
+    <div class="fgroup" id="fWhere"><span>Where to buy</span></div>
+  </div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</main>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="kicker" style="color:#b8cbd1">How to gift</div>
+    <h2>Как подарить</h2>
+    <ol class="steps">
+      <li><div class="num">01</div><h3>Choose a gift</h3><p>Выберите конкретную вещь или идею из списка.</p></li>
+      <li><div class="num">02</div><h3>Reserve it</h3><p>Забронируйте подарок — остальные гости увидят только статус Reserved.</p></li>
+      <li><div class="num">03</div><h3>Make it yours</h3><p>Если оставлен выбор цвета или варианта, выберите тот, который нравится, и учитывайте примечания в карточке.</p></li>
+    </ol>
+    <p class="fine">Бронирование не оформляет покупку и не означает оплату. Оно лишь сообщает другим гостям, что подарок уже выбрали. Ваше имя видно только вам.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">WISHLIST</span>
+    <p>made of little wishes &amp; lots of love</p>
+    <span class="heart" aria-hidden="true">♡</span>
+  </div>
+</footer>
+
+<!-- reserve dialog -->
+<dialog id="dlgReserve" aria-labelledby="rTitle">
+  <div class="dlg">
+    <form id="rForm" method="dialog">
+      <div id="rStep1">
+        <h2 id="rTitle">Забронировать</h2>
+        <p class="sub" id="rItem"></p>
+        <label for="rName">Ваше имя или псевдоним *</label>
+        <input id="rName" required maxlength="60" autocomplete="name">
+        <label for="rEmail">Email (необязательно)</label>
+        <input id="rEmail" type="email" maxlength="120" autocomplete="email">
+        <div class="priv">Имя увидите только вы. Остальные гости, включая владелицу списка, увидят лишь статус Reserved. Бронь — не покупка и не оплата.</div>
+        <div class="err" id="rErr" role="alert"></div>
+        <div class="row">
+          <button class="btn" type="submit" id="rSubmit">Забронировать</button>
+          <button class="btn ghost" type="button" data-close>Отмена</button>
+        </div>
+      </div>
+      <div id="rStep2" class="hidden">
+        <h2>Подарок забронирован ♡</h2>
+        <p class="sub" id="rDone"></p>
+        <div class="priv">Сохраните эту личную ссылку — по ней можно посмотреть или отменить бронь. Она показывается один раз.</div>
+        <div class="linkbox" id="rLink"></div>
+        <div class="row">
+          <button class="btn" type="button" id="rCopy">Скопировать ссылку</button>
+          <button class="btn ghost" type="button" data-close>Закрыть</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<!-- manage dialog -->
+<dialog id="dlgManage" aria-labelledby="mTitle">
+  <div class="dlg">
+    <h2 id="mTitle">Ваша бронь</h2>
+    <p class="sub" id="mBody">Загрузка…</p>
+    <div class="err" id="mErr" role="alert"></div>
+    <div class="row">
+      <button class="btn hidden" type="button" id="mCancel">Отменить бронь</button>
+      <button class="btn ghost" type="button" data-close>Закрыть</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* ============ НАСТРОЙКА: вставьте данные из Supabase → Project Settings → API ============ */
+const SUPABASE_URL = 'https://yiufvmnuzdbcmskglixr.supabase.co/rest/v1/';        // например https://abcdxyz.supabase.co
+const SUPABASE_KEY = 'yiufvmnuzdbcmskglixr';     // publishable / anon key (она публичная, это нормально)
+/* ======================================================================================== */
+
+const LIVE = SUPABASE_URL.startsWith('https://') && !SUPABASE_KEY.startsWith('PASTE');
+const CATS = ['FASHION','BEAUTY','OBJECTS','GIFT CARDS','WILDCARD','INSPIRATIONS','FLOWERS'];
+const WHERE = {in_russia:'In Russia', abroad:'Abroad', to_confirm:'To confirm'};
+const POLL_MS = 20000;
+
+/* Резервный список — только для staging-превью, пока база не подключена */
+const X = {extra_url:'https://t.me/anotherdesign_ru', extra_label:'Another Design RU (Telegram)'};
+const OB = 'Через Another Design RU; наличие модели уточнять';
+const OBD = 'Любой интересный предмет из ассортимента бренда. Конкретная модель не зафиксирована.';
+const FALLBACK = [
+ ['askent-kanoe-mini','FASHION','Askent','Kanoe Mini','Сумка с принтом «змея». Подойдёт исходный принт или жёлтая версия с таким же принтом.','https://goldapple.ru/99000213838-askent-kanoe-mini','in_russia','',{details:'Принт «змея» или жёлтая версия с тем же принтом'}],
+ ['goiya-bague-2-anneaux','FASHION','Goïya','Bague à 2 anneaux','Кольцо из двух колец. Подойдёт и похожее stacked ring.','https://goiya.fr/products/bague-a-2-anneaux-1?variant=51879446577481','to_confirm','Французский бренд — условия доставки нужно уточнить',{details:'Или похожее кольцо из двух колец'}],
+ ['aquazzura-papillon-sandal-105','FASHION','Aquazzura','Papillon Sandal 105','Босоножки Papillon Sandal 105.','https://www.aquazzura.com/at_en/papillon-sandal-105-soft-gold-pplhigs0-npl-sog','abroad','Наличие и доставку нужно уточнить',{details:'Цвет Soft Gold · размер EU 38'}],
+ ['staud-timmy-shoulder-bag','FASHION','STAUD','Timmy Shoulder Bag','Сумка на плечо. Тёмно-коричневая или более весёлая расцветка — на ваш вкус.','https://staud.clothing/products/timmy-shoulder-bag-dark-brown','abroad','Наличие и доставку нужно уточнить',{details:'Тёмно-коричневая или более fun расцветка'}],
+ ['accent-jewelry','FASHION','Accent Jewelry','Украшения','Украшения можно выбрать из ассортимента.','https://www.instagram.com/accent_jwlry/','to_confirm','',{details:'Выбор из ассортимента'}],
+ ['lelet-ny','FASHION','Lelet NY','Украшения и аксессуары','Украшения и аксессуары можно выбрать из ассортимента.','https://www.instagram.com/leletny/','to_confirm','',{details:'Выбор из ассортимента'}],
+ ['gold-apple-grapefruit-rose-patchouli','BEAUTY','Gold Apple','Grapefruit · Rose · Patchouli','Аромат по ссылке: грейпфрут, роза и пачули.','https://goldapple.ru/19760330289-grapefruit-rose-patchouli','in_russia','',{}],
+ ['hay','OBJECTS','HAY','Предмет интерьера',OBD,'https://www.hay.com','in_russia',OB,X],
+ ['gustaf-westman','OBJECTS','Gustaf Westman','Предмет интерьера',OBD,'https://gustafwestman.com','in_russia',OB,X],
+ ['normann-copenhagen','OBJECTS','Normann Copenhagen','Предмет интерьера',OBD,'https://www.normann-copenhagen.com/en/','in_russia',OB,X],
+ ['ferm-living','OBJECTS','Ferm Living','Предмет интерьера',OBD,'https://fermliving.com/de-de','in_russia',OB,X],
+ ['gift-card-incanto','GIFT CARDS','Incanto','Подарочный сертификат','Сертификат Incanto на любую сумму.','https://incanto.eu','in_russia','Проверьте доступность сертификата для вашего региона на сайте',{}],
+ ['gift-card-calzedonia','GIFT CARDS','Calzedonia','Подарочный сертификат','Сертификат Calzedonia на любую сумму.','https://calzedonia.ru','in_russia','Проверьте условия сертификата на сайте',{}],
+ ['gift-card-intimissimi','GIFT CARDS','Intimissimi','Подарочный сертификат','Сертификат Intimissimi на любую сумму.','https://intimissimi.ru/zhenschiny','in_russia','Проверьте условия сертификата на сайте',{}],
+ ['butter-club','WILDCARD','Butter Club','Сливочное масло и вкусности','Сливочное масло и гастрономические находки — можно выбрать из каталога.','https://butterclub.ru/products','in_russia','',{}],
+ ['beurre-bordier','WILDCARD','La Grande Épicerie','Le Beurre Bordier','Знаменитое масло Bordier из парижской La Grande Épicerie.','https://www.lagrandeepicerie.com/','abroad','Париж',{}],
+ ['flowers-dahlias','FLOWERS','','Георгины','Пышные георгины — любой сорт.','','to_confirm','',{sketch:'dahlia'}],
+ ['flowers-tulips','FLOWERS','','Тюльпаны','Тюльпаны — свежий весенний букет.','','to_confirm','',{sketch:'tulip'}],
+ ['flowers-spray-roses','FLOWERS','','Кустовые розы','Нежные кустовые розы.','','to_confirm','',{sketch:'rose'}]
+].map((a,i)=>({id:a[0],slug:a[0],category:a[1],brand:a[2],title:a[3],description_ru:a[4],product_url:a[5],where_to_buy:a[6],where_to_buy_note:a[7],attributes:a[8],image_url:null,sort_order:i}));
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+const store = {
+  get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d } catch(e){ return d } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch(e){} }
+};
+
+async function api(path, opts = {}){
+  const r = await fetch(SUPABASE_URL + '/rest/v1/' + path, {
+    ...opts,
+    headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', ...(opts.headers || {}) }
+  });
+  const text = await r.text();
+  let j = null; try { j = text ? JSON.parse(text) : null } catch(e){}
+  if(!r.ok) throw new Error((j && (j.message || j.error)) || 'request_failed');
+  return j;
+}
+const rpc = (fn, args) => api('rpc/' + fn, { method:'POST', body: JSON.stringify(args || {}) });
+
+/* ---------- state ---------- */
+let items = [], reserved = new Set(), tokens = store.get('wl_tokens', {});
+const F = { cat:'ALL', avail:'all', where:'all' };
+
+/* ---------- botanical sketches ---------- */
+const SK_ATTR = 'fill="none" stroke="#6e2438" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"';
+function leaf(x, y, rot, s = 1){ return `<path transform="translate(${x} ${y}) rotate(${rot}) scale(${s})" d="M0 0C14 -10 30 -8 42 0C30 10 14 10 0 0Z M4 0L38 0" fill="rgba(255,255,255,.35)"/>`; }
+function sketch(kind){
+  let g = '';
+  if(kind === 'dahlia'){
+    [[14,58,9,26,0],[12,42,8,20,13],[10,28,7,15,0],[8,15,5,10,22]].forEach(([n,d,rx,ry,off]) => {
+      for(let i = 0; i < n; i++) g += `<ellipse cx="100" cy="${90-d}" rx="${rx}" ry="${ry}" transform="rotate(${off + i*360/n} 100 90)" fill="rgba(255,255,255,.3)"/>`;
+    });
+    g += `<circle cx="100" cy="90" r="3"/><path d="M100 176C98 205 103 225 100 248"/>` + leaf(100,214,-150,.8) + leaf(100,200,-30,.7);
+  } else if(kind === 'tulip'){
+    g += `<path d="M70 118C60 70 80 40 100 26C120 40 140 70 130 118C122 150 78 150 70 118Z" fill="rgba(255,255,255,.35)"/>
+      <path d="M100 26C90 68 90 108 100 142"/><path d="M100 26C110 68 110 108 100 142"/>
+      <path d="M70 118C82 96 92 62 100 26"/><path d="M130 118C118 96 108 62 100 26"/>
+      <path d="M100 145C98 185 102 220 100 248"/>
+      <path d="M100 248C58 232 48 180 70 150C80 190 92 222 100 248Z" fill="rgba(255,255,255,.35)"/>
+      <path d="M100 248C142 226 154 176 134 148C122 190 108 222 100 248Z" fill="rgba(255,255,255,.35)"/>`;
+  } else {
+    g += `<path d="M100 248C100 196 96 152 90 112"/><path d="M99 196C120 176 134 152 142 122"/><path d="M95 166C72 148 62 128 58 100"/>` + leaf(99,214,-160,.8) + leaf(98,186,-20,.7) + leaf(94,148,-165,.6);
+    [[90,100,17],[142,112,14],[58,92,13]].forEach(([x,y,r]) => {
+      g += `<circle cx="${x}" cy="${y}" r="${r}" fill="rgba(255,255,255,.4)"/><circle cx="${x+1}" cy="${y-1}" r="${r*.68}"/><circle cx="${x-1}" cy="${y+1}" r="${r*.38}"/>
+        <path d="M${x-r*.7} ${y+r*.3}C${x-r*.2} ${y+r*.9} ${x+r*.7} ${y+r*.6} ${x+r*.8} ${y-r*.1}"/>`;
+    });
+  }
+  return `<svg viewBox="0 0 200 250" ${SK_ATTR} role="img" aria-label="Botanical sketch">${g}</svg>`;
+}
+
+/* ---------- placeholder ---------- */
+const TONES = [['#b8cbd1','#29231f'],['#6e2438','#f5e7e2'],['#d9cec4','#29231f'],['#80685b','#f5f0e9'],['#e6e9e5','#6e2438']];
+function placeholder(it){
+  let h = 0; for(const c of it.slug || it.title) h = (h*31 + c.charCodeAt(0)) >>> 0;
+  const [bg, fg] = TONES[h % TONES.length];
+  return `<div class="pl" style="background:${bg};color:${fg}"><span class="b">${esc(it.brand || it.category)}</span><span class="t">${esc(it.title)}</span></div>`;
+}
+
+/* ---------- render ---------- */
+function visual(it){
+  const a = it.attributes || {};
+  if(it.category === 'FLOWERS' && a.sketch) return `<div class="sk">${sketch(a.sketch)}</div>`;
+  const u = safeUrl(it.image_url);
+  if(u) return `<img src="${esc(u)}" alt="${esc(it.image_alt || it.title)}" loading="lazy" referrerpolicy="no-referrer" data-fb="1">`;
+  return placeholder(it);
+}
+
+function card(it){
+  const a = it.attributes || {}, res = reserved.has(it.id), mine = !!tokens[it.id];
+  const url = safeUrl(it.product_url), ex = safeUrl(a.extra_url);
+  let act;
+  if(mine) act = `<span class="badge mine" style="position:static;align-self:flex-start">Reserved by you</span><button class="link-btn" data-act="mine" data-id="${esc(it.id)}">Посмотреть / отменить бронь</button>`;
+  else if(res) act = `<button class="btn" disabled>Reserved</button>`;
+  else act = `<button class="btn" data-act="reserve" data-id="${esc(it.id)}" ${LIVE ? '' : 'disabled title="База не подключена"'}>Забронировать</button>`;
+  return `<article class="card ${res ? 'res' : ''}">
+    <div class="ph">${visual(it)}${res && !mine ? '<span class="badge">Reserved</span>' : ''}${mine ? '<span class="badge mine">Yours</span>' : ''}</div>
+    <div class="body">
+      <div class="brand">${esc(it.brand || it.category)}</div>
+      <h3>${esc(it.title)}</h3>
+      ${it.description_ru ? `<p class="desc">${esc(it.description_ru)}</p>` : ''}
+      ${a.details ? `<p class="det">${esc(a.details)}</p>` : ''}
+      ${(url || ex) ? `<div class="links">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">View item ↗</a>` : ''}${ex ? `<a href="${esc(ex)}" target="_blank" rel="noopener noreferrer">${esc(a.extra_label || 'Order ↗')}</a>` : ''}</div>` : ''}
+      <div class="wtb"><span class="l">Where to buy</span><b>${WHERE[it.where_to_buy] || 'To confirm'}</b>${it.where_to_buy_note ? `<span class="n">${esc(it.where_to_buy_note)}</span>` : ''}</div>
+      <div class="act">${act}</div>
+    </div></article>`;
+}
+
+function render(){
+  const catOrder = c => CATS.indexOf(c);
+  let list = items.filter(it =>
+    (F.cat === 'ALL' || it.category === F.cat) &&
+    (F.avail === 'all' || !reserved.has(it.id)) &&
+    (F.where === 'all' || it.where_to_buy === F.where));
+  list = list.map((it,i) => [it,i]).sort((a,b) => {
+    const ra = reserved.has(a[0].id) ? 1 : 0, rb = reserved.has(b[0].id) ? 1 : 0;
+    if(ra !== rb) return ra - rb;
+    if(F.cat === 'ALL' && a[0].category !== b[0].category) return catOrder(a[0].category) - catOrder(b[0].category);
+    return (a[0].sort_order - b[0].sort_order) || (a[1] - b[1]);
+  }).map(x => x[0]);
+
+  $('#count').textContent = list.length + (list.length === 1 ? ' item' : ' items');
+  if(!list.length){
+    const soft = F.cat === 'INSPIRATIONS' && F.avail === 'all' && F.where === 'all';
+    $('#grid').innerHTML = `<div class="empty">${soft ? 'Ideas are coming soon ♡' : 'Nothing here with these filters'}</div>`;
+  } else $('#grid').innerHTML = list.map(card).join('');
+
+  document.querySelectorAll('#tabs .chip').forEach(b => b.classList.toggle('on', b.dataset.cat === F.cat));
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.cat === F.cat));
+  document.querySelectorAll('#fAvail .chip').forEach(b => b.classList.toggle('on', b.dataset.v === F.avail));
+  document.querySelectorAll('#fWhere .chip').forEach(b => b.classList.toggle('on', b.dataset.v === F.where));
+}
+
+function buildControls(){
+  $('#tabs').innerHTML = ['ALL', ...CATS].map(c => `<button class="chip" role="tab" data-cat="${esc(c)}">${c === 'ALL' ? 'All' : esc(c)}</button>`).join('');
+  $('#nav').innerHTML = CATS.map(c => `<a href="#catalog" data-cat="${esc(c)}">${esc(c)}</a>`).join('');
+  $('#fAvail').insertAdjacentHTML('beforeend', [['all','All'],['avail','Available only']].map(([v,l]) => `<button class="chip sm" data-v="${v}">${l}</button>`).join(''));
+  $('#fWhere').insertAdjacentHTML('beforeend', [['all','All'],['in_russia','In Russia'],['abroad','Abroad'],['to_confirm','To confirm']].map(([v,l]) => `<button class="chip sm" data-v="${v}">${l}</button>`).join(''));
+  $('#heroSketch').innerHTML = sketch('dahlia').replace(/^<svg[^>]*>|<\/svg>$/g, '');
+}
+
+/* ---------- data ---------- */
+async function refreshReserved(redraw = true){
+  const ids = await rpc('reserved_item_ids');
+  reserved = new Set(ids);
+  let changed = false;
+  for(const id of Object.keys(tokens)) if(!reserved.has(id)){ delete tokens[id]; changed = true; }
+  if(changed) store.set('wl_tokens', tokens);
+  if(redraw) render();
+}
+async function load(){
+  if(!LIVE){ $('#staging').style.display = 'block'; items = FALLBACK; render(); return; }
+  try {
+    items = await api('items?select=*&is_active=eq.true&order=sort_order.asc');
+    await refreshReserved(false);
+  } catch(e){
+    $('#grid').innerHTML = '<div class="empty">Не удалось загрузить список. Обновите страницу.</div>';
+    return;
+  }
+  render();
+  setInterval(() => { if(!document.hidden && !document.querySelector('dialog[open]')) refreshReserved().catch(()=>{}); }, POLL_MS);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) refreshReserved().catch(()=>{}); });
+}
+
+/* ---------- reservation ---------- */
+const ERR = {
+  already_reserved:'Этот подарок только что забронировали. Выберите другой ♡',
+  invalid_name:'Укажите имя или псевдоним (до 60 символов).',
+  invalid_email:'Проверьте email или оставьте поле пустым.',
+  item_not_found:'Позиция не найдена.'
+};
+let cur = null;
+const dR = $('#dlgReserve'), dM = $('#dlgManage');
+
+function openReserve(id){
+  cur = items.find(i => i.id === id); if(!cur) return;
+  $('#rItem').textContent = (cur.brand ? cur.brand + ' · ' : '') + cur.title;
+  $('#rStep1').classList.remove('hidden'); $('#rStep2').classList.add('hidden');
+  $('#rErr').textContent = ''; $('#rForm').reset(); $('#rSubmit').disabled = false;
+  dR.showModal(); $('#rName').focus();
+}
+
+$('#rForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if($('#rStep2').classList.contains('hidden') === false) return;
+  const btn = $('#rSubmit'); btn.disabled = true; $('#rErr').textContent = '';
+  try {
+    const token = await rpc('reserve_item', { p_item_id: cur.id, p_name: $('#rName').value, p_email: $('#rEmail').value || null });
+    tokens[cur.id] = token; store.set('wl_tokens', tokens);
+    reserved.add(cur.id);
+    const link = location.origin + location.pathname + '#/manage/' + token;
+    $('#rDone').textContent = (cur.brand ? cur.brand + ' · ' : '') + cur.title;
+    $('#rLink').textContent = link;
+    $('#rStep1').classList.add('hidden'); $('#rStep2').classList.remove('hidden');
+    render();
+  } catch(err){
+    $('#rErr').textContent = ERR[err.message] || 'Не получилось забронировать. Попробуйте ещё раз.';
+    btn.disabled = false;
+    if(err.message === 'already_reserved') refreshReserved().catch(()=>{});
+  }
+});
+$('#rCopy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#rLink').textContent); $('#rCopy').textContent = 'Скопировано ✓'; }
+  catch(e){ const r = document.createRange(); r.selectNodeContents($('#rLink')); getSelection().removeAllRanges(); getSelection().addRange(r); }
+});
+
+/* manage (private link  #/manage/TOKEN) */
+let mToken = null;
+async function openManage(token){
+  mToken = token;
+  $('#mBody').textContent = 'Загрузка…'; $('#mErr').textContent = ''; $('#mCancel').classList.add('hidden');
+  if(!dM.open) dM.showModal();
+  if(!LIVE){ $('#mBody').textContent = 'База не подключена.'; return; }
+  try {
+    const rows = await rpc('get_my_reservation', { p_token: token });
+    const r = rows && rows[0];
+    if(!r || r.status !== 'active'){ $('#mBody').textContent = 'Бронь не найдена или уже отменена.'; return; }
+    $('#mBody').innerHTML = `Вы забронировали: <b>${esc((r.item_brand ? r.item_brand + ' · ' : '') + r.item_title)}</b><br>Имя в брони: ${esc(r.donor_name)}<br><small>Это видите только вы.</small>`;
+    $('#mCancel').classList.remove('hidden');
+  } catch(e){ $('#mBody').textContent = 'Не удалось загрузить бронь.'; }
+}
+$('#mCancel').addEventListener('click', async () => {
+  if(!confirm('Отменить бронь? Подарок снова станет доступен всем.')) return;
+  try {
+    await rpc('cancel_reservation', { p_token: mToken });
+    for(const id of Object.keys(tokens)) if(tokens[id] === mToken) delete tokens[id];
+    store.set('wl_tokens', tokens);
+    $('#mBody').textContent = 'Бронь отменена. Подарок снова доступен.';
+    $('#mCancel').classList.add('hidden');
+    await refreshReserved();
+  } catch(e){ $('#mErr').textContent = 'Не получилось отменить. Попробуйте ещё раз.'; }
+});
+
+function route(){
+  const m = location.hash.match(/^#\/manage\/([A-Za-z0-9]{20,})$/);
+  if(m){
+    if(!document.querySelector('meta[name=robots]')) document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex,nofollow">');
+    openManage(m[1]);
+  }
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-cat],[data-v],[data-act],[data-close],#menuBtn'); if(!t) return;
+  if(t.id === 'menuBtn'){ const o = $('#nav').classList.toggle('open'); t.setAttribute('aria-expanded', o); return; }
+  if(t.hasAttribute('data-close')){ t.closest('dialog').close(); return; }
+  if(t.dataset.act === 'reserve'){ openReserve(t.dataset.id); return; }
+  if(t.dataset.act === 'mine'){ openManage(tokens[t.dataset.id]); return; }
+  if(t.dataset.cat){ F.cat = t.dataset.cat; $('#nav').classList.remove('open'); render(); if(t.closest('#nav')) $('#catalog').scrollIntoView(); return; }
+  if(t.dataset.v){ (t.closest('#fAvail') ? (F.avail = t.dataset.v) : (F.where = t.dataset.v)); render(); }
+});
+dM.addEventListener('close', () => { if(location.hash.startsWith('#/manage/')) history.replaceState(null, '', location.pathname + location.search); });
+/* битое фото → типографическая заглушка */
+document.addEventListener('error', e => {
+  const im = e.target; if(im.tagName !== 'IMG' || !im.dataset.fb) return;
+  const it = items.find(i => i.image_url === im.getAttribute('src'));
+  im.outerHTML = placeholder(it || {title:'', brand:'', slug:'x', category:''});
+}, true);
+
+buildControls();
+load();
+route();
+</script>
+</body>
+</html>
